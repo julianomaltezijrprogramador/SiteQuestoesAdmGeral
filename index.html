@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questões de Administração</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            background: #667eea;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+        
+        .question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .question-number {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .question-text {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+        
+        .options {
+            margin-left: 20px;
+        }
+        
+        .option {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+        
+        .option label {
+            cursor: pointer;
+            font-size: 1em;
+        }
+        
+        .answer-box {
+            width: 100%;
+            min-height: 80px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+        }
+        
+        .answer-box:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .association-grid {
+            display: grid;
+            gap: 15px;
+            margin-left: 20px;
+        }
+        
+        .association-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .association-item input {
+            width: 60px;
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1em;
+        }
+        
+        .btn-gabarito {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: background 0.3s;
+        }
+        
+        .btn-gabarito:hover {
+            background: #218838;
+        }
+        
+        .gabarito {
+            display: none;
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .gabarito h2 {
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        
+        .gabarito-item {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .btn-gabarito {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Questões de Administração</h1>
+        <p class="subtitle">Teoria Clássica, Neoclássica e Princípios de Fayol</p>
+        
+        <!-- QUESTÕES -->
+        <div class="section">
+            <div class="question">
+                <div class="question-number">Questão 1</div>
+                <div class="question-text">A principal diferença entre a Teoria Clássica e a Neoclássica é que a neoclássica abandona completamente os princípios de Fayol.</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1v" value="V">
+                        <label for="q1v">( ) Verdadeiro</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1f" value="F">
+                        <label for="q1f">( ) Falso</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 2</div>
+                <div class="question-text">Segundo o princípio da Unidade de Comando de Fayol, cada funcionário deve receber ordens de apenas um superior.</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2v" value="V">
+                        <label for="q2v">( ) Verdadeiro</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2f" value="F">
+                        <label for="q2f">( ) Falso</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 3</div>
+                <div class="question-text">A descentralização sempre traz mais vantagens que desvantagens para qualquer tipo de organização.</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3v" value="V">
+                        <label for="q3v">( ) Verdadeiro</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3f" value="F">
+                        <label for="q3f">( ) Falso</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 4</div>
+                <div class="question-text">Eficiência significa atingir os objetivos, enquanto eficácia significa usar bem os recursos.</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4v" value="V">
+                        <label for="q4v">( ) Verdadeiro</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4f" value="F">
+                        <label for="q4f">( ) Falso</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 5</div>
+                <div class="question-text">As 6 variáveis básicas da TGA (tarefas, estrutura, pessoas, ambiente, tecnologia e competitividade) funcionam de forma isolada e independente.</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5v" value="V">
+                        <label for="q5v">( ) Verdadeiro</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5f" value="F">
+                        <label for="q5f">( ) Falso</label>
+                    </div>
+                </div>
+        </div>
+        
+        <!-- MÚLTIPLA ESCOLHA -->
+        <div class="section">
+            <div class="question">
+                <div class="question-number">Questão 6</div>
+                <div class="question-text">Uma empresa que produz 1000 unidades gastando muito pouco, mas suas vendas são baixas porque o produto não atende às necessidades do mercado. Essa empresa é:</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6a" value="a">
+                        <label for="q6a">a) Eficiente e eficaz</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6b" value="b">
+                        <label for="q6b">b) Eficiente mas não eficaz</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6c" value="c">
+                        <label for="q6c">c) Eficaz mas não eficiente</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6d" value="d">
+                        <label for="q6d">d) Nem eficiente nem eficaz</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 7</div>
+                <div class="question-text">Qual NÃO é uma vantagem da descentralização?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7a" value="a">
+                        <label for="q7a">a) Rapidez nas decisões</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7b" value="b">
+                        <label for="q7b">b) Aumento da motivação</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7c" value="c">
+                        <label for="q7c">c) Uniformidade nas decisões</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7d" value="d">
+                        <label for="q7d">d) Formação de executivos</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 8</div>
+                <div class="question-text">O princípio de Fayol que determina que os interesses da organização devem prevalecer sobre os interesses individuais é:</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8a" value="a">
+                        <label for="q8a">a) Disciplina</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8b" value="b">
+                        <label for="q8b">b) Subordinação do interesse individual ao geral</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8c" value="c">
+                        <label for="q8c">c) Equidade</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8d" value="d">
+                        <label for="q8d">d) Autoridade</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 9</div>
+                <div class="question-text">Na Teoria Neoclássica, a ênfase principal está em:</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q9" id="q9a" value="a">
+                        <label for="q9a">a) Apenas na estrutura organizacional</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q9" id="q9b" value="b">
+                        <label for="q9b">b) Resultados e objetivos (APO)</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q9" id="q9c" value="c">
+                        <label for="q9c">c) Apenas nos aspectos humanos</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q9" id="q9d" value="d">
+                        <label for="q9d">d) Eliminar completamente a hierarquia</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 10</div>
+                <div class="question-text">As variáveis "tarefas" e "estrutura" estão mais relacionadas, respectivamente, a quais teorias?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q10" id="q10a" value="a">
+                        <label for="q10a">a) Taylor e Fayol</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q10" id="q10b" value="b">
+                        <label for="q10b">b) Fayol e Taylor</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q10" id="q10c" value="c">
+                        <label for="q10c">c) Mayo e Weber</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q10" id="q10d" value="d">
+                        <label for="q10d">d) Drucker e Maslow</label>
+                    </div>
+                </div>
+        </div>
+        
+        <!-- DISSERTATIVAS -->
+        <div class="section">
+            <div class="question">
+                <div class="question-number">Questão 11</div>
+                <div class="question-text">Explique a diferença entre Unidade de Comando e Unidade de Direção nos princípios de Fayol.</div>
+                <textarea class="answer-box" placeholder="Digite sua resposta aqui..."></textarea>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 12</div>
+                <div class="question-text">Cite 3 vantagens e 2 desvantagens da descentralização.</div>
+                <textarea class="answer-box" placeholder="Digite sua resposta aqui..."></textarea>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 13</div>
+                <div class="question-text">Por que a Teoria Neoclássica é considerada uma atualização da Teoria Clássica e não uma nova teoria completamente diferente?</div>
+                <textarea class="answer-box" placeholder="Digite sua resposta aqui..."></textarea>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">Questão 14</div>
+                <div class="question-text">Dê um exemplo prático de uma situação onde uma empresa é eficiente mas não é eficaz.</div>
+                <textarea class="answer-box" placeholder="Digite sua resposta aqui..."></textarea>
+        </div>
+        
+        <!-- ASSOCIAÇÃO -->
+        <div class="section">
+            <div class="question">
+                <div class="question-number">Questão 15</div>
+                <div class="question-text">Associe os princípios de Fayol com suas definições:</div>
+                <div style="margin: 20px 0; padding: 15px; background: #e3f2fd; border-radius: 8px;">
+                    <strong>Princípios:</strong><br>
+                    (A) Divisão do trabalho<br>
+                    (B) Hierarquia<br>
+                    (C) Iniciativa<br>
+                    (D) Espírito de equipe
+                </div>
+                <div class="association-grid">
+                    <div class="association-item">
+                        <input type="text" maxlength="1" placeholder="?">
+                        <span>Cadeia de comando clara de cima para baixo</span>
+                    </div>
+                    <div class="association-item">
+                        <input type="text" maxlength="1" placeholder="?">
+                        <span>Especialização para aumentar a eficiência</span>
+                    </div>
+                    <div class="association-item">
+                        <input type="text" maxlength="1" placeholder="?">
+                        <span>União e harmonia entre as pessoas</span>
+                    </div>
+                    <div class="association-item">
+                        <input type="text" maxlength="1" placeholder="?">
+                        <span>Liberdade para propor e executar ideias</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn-gabarito" onclick="corrigirProva()">🎯 Corrigir Prova</button>
+        
+        <div class="gabarito" id="resultado">
+            <h2>📊 Resultado da Prova</h2>
+            <div id="resultado-content"></div>
+        </div>
+    </div>
+    
+    <script>
+        const gabarito = {
+            q1: 'F',
+            q2: 'V',
+            q3: 'F',
+            q4: 'F',
+            q5: 'F',
+            q6: 'b',
+            q7: 'c',
+            q8: 'b',
+            q9: 'b',
+            q10: 'a'
+        };
+
+        function corrigirProva() {
+            let acertos = 0;
+            let erros = 0;
+            let resultadoHTML = '';
+
+            // Corrigir questões objetivas (1-10)
+            for (let i = 1; i <= 10; i++) {
+                const resposta = document.querySelector(`input[name="q${i}"]:checked`);
+                const questao = document.querySelectorAll('.question')[i-1];
+                
+                if (resposta) {
+                    if (resposta.value === gabarito[`q${i}`]) {
+                        acertos++;
+                        questao.style.borderLeft = '4px solid #28a745';
+                        questao.style.background = '#d4edda';
+                    } else {
+                        erros++;
+                        questao.style.borderLeft = '4px solid #dc3545';
+                        questao.style.background = '#f8d7da';
+                    }
+                } else {
+                    erros++;
+                    questao.style.borderLeft = '4px solid #ffc107';
+                    questao.style.background = '#fff3cd';
+                }
+            }
+
+            const total = 10;
+            const nota = ((acertos / total) * 10).toFixed(1);
+            const percentual = ((acertos / total) * 100).toFixed(0);
+
+            resultadoHTML = `
+                <div style="text-align: center; margin: 20px 0;">
+                    <div style="font-size: 3em; margin: 20px 0;">
+                        ${nota >= 7 ? '🎉' : nota >= 5 ? '😊' : '😔'}
+                    </div>
+                    <div style="font-size: 2em; color: #667eea; margin: 10px 0;">
+                        Nota: <strong>${nota}</strong>
+                    </div>
+                    <div style="font-size: 1.2em; margin: 15px 0;">
+                        <span style="color: #28a745; font-weight: bold;">✅ ${acertos} acertos</span>
+                        <span style="margin: 0 15px;">|</span>
+                        <span style="color: #dc3545; font-weight: bold;">❌ ${erros} erros</span>
+                    </div>
+                    <div style="margin: 20px 0;">
+                        <div style="background: #e9ecef; height: 30px; border-radius: 15px; overflow: hidden;">
+                            <div style="background: linear-gradient(90deg, #28a745, #20c997); height: 100%; width: ${percentual}%; transition: width 1s ease;"></div>
+                        </div>
+                        <div style="margin-top: 10px; color: #666;">${percentual}% de aproveitamento</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; padding: 20px; background: white; border-radius: 10px;">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">📋 Gabarito Completo:</h3>
+                    
+                    <div style="margin: 10px 0;"><strong>1.</strong> Falso - A neoclássica mantém os princípios, mas os adapta</div>
+                    <div style="margin: 10px 0;"><strong>2.</strong> Verdadeiro - Cada funcionário tem apenas um chefe</div>
+                    <div style="margin: 10px 0;"><strong>3.</strong> Falso - Depende do contexto da organização</div>
+                    <div style="margin: 10px 0;"><strong>4.</strong> Falso - É o contrário! Eficiência = usar bem recursos / Eficácia = atingir objetivos</div>
+                    <div style="margin: 10px 0;"><strong>5.</strong> Falso - Todas as variáveis se inter-relacionam</div>
+                    <div style="margin: 10px 0;"><strong>6.</strong> B) Eficiente mas não eficaz</div>
+                    <div style="margin: 10px 0;"><strong>7.</strong> C) Uniformidade nas decisões</div>
+                    <div style="margin: 10px 0;"><strong>8.</strong> B) Subordinação do interesse individual ao geral</div>
+                    <div style="margin: 10px 0;"><strong>9.</strong> B) Resultados e objetivos (APO)</div>
+                    <div style="margin: 10px 0;"><strong>10.</strong> A) Taylor e Fayol</div>
+                </div>
+
+                <div style="margin-top: 20px; padding: 20px; background: #e3f2fd; border-radius: 10px;">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">💡 Gabarito das Dissertativas:</h3>
+                    
+                    <div style="margin: 15px 0;">
+                        <strong>11.</strong> Unidade de Comando = cada pessoa recebe ordens de UM chefe apenas. Unidade de Direção = um objetivo, um plano, um chefe para cada grupo de atividades.
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <strong>12.</strong> Vantagens: rapidez nas decisões, aumento de motivação, melhora qualidade das decisões. Desvantagens: falta de uniformidade, pode haver falta de coordenação entre departamentos.
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <strong>13.</strong> Porque mantém os princípios fundamentais da clássica (estrutura, eficiência, hierarquia) mas os adapta à realidade moderna, incluindo fator humano e flexibilidade.
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <strong>14.</strong> Exemplo: Uma fábrica que produz muitos produtos gastando pouco (eficiente), mas o produto não vende porque não atende o mercado (não é eficaz).
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <strong>15.</strong> Associação: B - A - D - C
+                    </div>
+                </div>
+
+                ${nota >= 7 ? 
+                    '<div style="text-align: center; margin-top: 20px; color: #28a745; font-size: 1.2em;">🎊 Parabéns! Você está bem preparado!</div>' :
+                    '<div style="text-align: center; margin-top: 20px; color: #dc3545; font-size: 1.2em;">📚 Continue estudando! Você consegue!</div>'
+                }
+            `;
+
+            document.getElementById('resultado-content').innerHTML = resultadoHTML;
+            document.getElementById('resultado').style.display = 'block';
+            document.getElementById('resultado').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
